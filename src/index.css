@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-title: 'Cinzel', serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+:root {
+  --page-bg: #ece4c8;
+  --surface-bg: #f8f2df;
+  --surface-border: #c9b98b;
+  --chip-bg: #fdf8ea;
+  --input-bg: #fffdf5;
+  --text-main: #3c3326;
+  --text-strong: #241d13;
+  --text-muted: #726248;
+  --accent: #1f6d58;
+  --accent-ink: #f4fffb;
+  --accent-soft: color-mix(in srgb, var(--accent), transparent 82%);
+  --aura: rgba(190, 153, 85, 0.3);
+  --aura-2: rgba(91, 121, 90, 0.22);
+  --shadow-color: rgba(40, 27, 9, 0.35);
+}
+
+[data-theme='dark'] {
+  --page-bg: #14181a;
+  --surface-bg: #1f2629;
+  --surface-border: #33444a;
+  --chip-bg: #222d32;
+  --input-bg: #192124;
+  --text-main: #d4e0dc;
+  --text-strong: #eef8f4;
+  --text-muted: #8ea6a3;
+  --accent: #ccb36a;
+  --accent-ink: #1d1a12;
+  --accent-soft: color-mix(in srgb, var(--accent), transparent 84%);
+  --aura: rgba(37, 89, 87, 0.35);
+  --aura-2: rgba(117, 102, 56, 0.24);
+  --shadow-color: rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--page-bg);
+}
+
+.reveal {
+  animation: rise 0.45s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
