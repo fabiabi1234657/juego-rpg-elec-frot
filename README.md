@@ -1,16 +1,74 @@
-# React + Vite
+# RPG Navigation - React Router v7 + Zustand
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto academico de navegacion para un RPG construido con React, Vite, React Router v7, Zustand y Tailwind CSS.
 
-Currently, two official plugins are available:
+## Objetivo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Implementar un sistema de exploracion con:
 
-## React Compiler
+- Estado global del jugador y su ubicacion.
+- Navegacion entre pantallas usando rutas protegidas.
+- Mapa de salas basado en datos estructurados.
+- Tema claro/oscuro persistido con Context API y localStorage.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack Tecnico
 
-## Expanding the ESLint configuration
+- Vite
+- React 19
+- React Router DOM 7
+- Zustand
+- Tailwind CSS v4
+- ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Estructura Principal
+
+- `src/router.jsx`: Definicion de rutas y proteccion.
+- `src/store/gameStore.js`: Store global con Zustand.
+- `src/data/worldMap.json`: Datos del mundo (salas y direcciones).
+- `src/data/worldMap.js`: Adaptador de datos (`worldMap`, `mapById`).
+- `src/pages/HomePage.jsx`: Formulario de inicio.
+- `src/pages/GamePage.jsx`: Exploracion y movimiento.
+- `src/pages/MapPage.jsx`: Vista del mapa con sala actual resaltada.
+- `src/context/ThemeContext.jsx`: Tema oscuro/claro persistido.
+- `src/components/ProtectedRoute.jsx`: Redireccion a inicio si no hay nombre.
+
+## Flujo De Juego
+
+1. En `/`, el jugador ingresa su nombre y pulsa "Comenzar Aventura".
+2. Se guarda el nombre en Zustand y la ubicacion inicia en `entrada`.
+3. En `/game`, se muestra la sala actual y 4 botones de direccion.
+4. Si una direccion en el mapa es `null`, el boton queda deshabilitado.
+5. En `/map`, se listan todas las salas y la ubicacion actual se resalta.
+
+## Store (Zustand)
+
+El store maneja:
+
+- `playerName`
+- `currentLocationId`
+- `move(direction)`
+
+La persistencia usa `zustand/middleware/persist` para mantener nombre y ubicacion entre recargas.
+
+## Tema Claro/Oscuro
+
+- Context API con `ThemeProvider`.
+- Persistencia en `localStorage` con la clave `rpg-theme`.
+- Variables CSS en `src/index.css` para cambiar colores por tema.
+- Script temprano en `index.html` para evitar flicker al cargar.
+
+## Scripts
+
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
+```
+
+## Criterios De Calidad Cubiertos
+
+- Cambio de sala instantaneo y sincronizado en componentes.
+- Uso de `Link`, `NavLink`, `useNavigate` y layout con rutas anidadas.
+- Proteccion de rutas privadas (`/game`, `/map`).
+- Interfaz coherente con Tailwind + variables CSS por tema.
