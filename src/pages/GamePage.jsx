@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { mapById } from '../data/worldMap'
 import { useGameStore } from '../store/gameStore'
 
@@ -15,12 +16,20 @@ const directionStyles = {
   oeste: '',
 }
 
+const initialRoomId = 'entrada'
+
 export function GamePage() {
   const playerName = useGameStore((state) => state.playerName)
   const currentLocationId = useGameStore((state) => state.currentLocationId)
   const move = useGameStore((state) => state.move)
 
-  const currentRoom = mapById[currentLocationId]
+  const currentRoom = mapById[currentLocationId] ?? mapById[initialRoomId]
+
+  useEffect(() => {
+    if (!mapById[currentLocationId]) {
+      useGameStore.setState({ currentLocationId: initialRoomId })
+    }
+  }, [currentLocationId])
 
   return (
     <section className="grid gap-6 md:grid-cols-[1.35fr_1fr]">
